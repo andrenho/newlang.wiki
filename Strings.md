@@ -4,11 +4,8 @@
 
 ```
 // ---
-string = '\n';                       -> "\\n" (2 characters)
-string = 'John \'Maddog\' Orwant';   -> "John 'Maddog' Orwant"
-// ---
-string = "\n";                       -> "\n" (1 character)
-string = "John \"Maddog\" Orwant";   -> "John \"Maddog\" Orwant"
+string = '\n';                       -> '\n'
+string = 'John \'Maddog\' Orwant';   -> 'John \'Maddog\' Orwant'
 // ---
 string = [[
 This is a multiline document
@@ -29,13 +26,114 @@ string[offset..] = newtail
 // ---
 
 s = 'Test'
-s[0]    ->  "T"
-s[-1]   ->  "t"
-s[1..2] ->  "es"
-s[1..]  ->  "est"
+s[0]    ->  'T'
+s[-1]   ->  't'
+s[1..2] ->  'es'
+s[1..]  ->  'est'
 
 s[1..2] = 'aun'   -> Taunt
+```
 
-
+## Establish default value
 
 ```
+// use b if b is true, else c
+a = b || c;
+
+// set x to y unless x is already trye
+x ||= y;
+
+// use b if b is not null, else c
+a = b || c;
+foo = bar || 'DEFAULT VALUE'
+```
+
+## Exchange values without temporaries
+```
+a, b = [b, a]
+```
+
+## Convert ASCII between char and values
+```
+num = char.dec;
+char = num.ascii;
+
+char = '%c' % [num]
+print('Number %d is character %c\n' % [num, num])
+```
+
+## Process a string, one char at a time
+
+```
+// transform string in array
+array = string.split;
+
+// do something with each char
+for c in string {
+   // do something
+}
+
+// find unique chars
+s = 'an apple a day'
+print('Unique chars are %s', % [s.split.unique.sort.join])
+
+// checksum
+print(s.map(&c => c.dec).sum % (2 ** 16) - 1)
+
+// emulate a  s l o w  line printer
+for c in $$ARG[1] {
+   print(c);
+   os.sleep_(100);
+}
+```
+
+## Reverse a string by word or character
+
+```
+// reverse char
+s = string.reverse;
+
+// reverse words
+s = string.split(' ').reverse.join(' ');
+
+// is palindrome?
+is_palindrome = (string == string.reverse);
+
+```
+
+## Expanding and compressing tabs
+
+```
+string.gsub('\t', '    ');
+```
+
+## Expanding variables in user input
+
+```
+print('I am %{rows} high and %{cols} long' % { rows: 24, cols: 80 });
+
+const rows, cols = [80, 24];
+print('I am ${rows} high and ${cols} long.');
+
+```
+
+## Controlling case
+
+mystr = 'bo peep'.ucase;
+mystr = mystr.lcase;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
