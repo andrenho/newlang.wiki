@@ -1,3 +1,4 @@
 Welcome to the newlang wiki!
 
-- [[Cookbook]]
+- Cookbook
+  - [[Strings]]
