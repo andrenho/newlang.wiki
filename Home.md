@@ -1,6 +1,6 @@
 Welcome to the newlang wiki!
 
-- Cookbook
-  - [[Strings]]
+* Cookbook
+  * [[Strings]]
 
 - [[General Comments]]
