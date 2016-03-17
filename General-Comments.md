@@ -24,4 +24,5 @@
 
 ## Expressions
 
+* Everything is a expression
 * Like C (||, &&)
